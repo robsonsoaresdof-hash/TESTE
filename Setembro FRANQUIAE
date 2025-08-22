@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planejamento de Conteúdo - Franquiaê</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f0f23;
+            color: #e4e4e7;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 1px solid #27272a;
+            padding-bottom: 40px;
+        }
+        
+        .main-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fafafa;
+            margin-bottom: 12px;
+            letter-spacing: -0.025em;
+        }
+        
+        .subtitle {
+            font-size: 1.125rem;
+            color: #a1a1aa;
+            font-weight: 500;
+        }
+        
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #71717a;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .meta-icon {
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 2px;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 400px 1fr;
+            grid-template-rows: auto auto 1fr auto;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .stories-section {
+            grid-column: 2;
+            grid-row: 1;
+            background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+            border: 1px solid #3f3f46;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .central-hub {
+            grid-column: 2;
+            grid-row: 2;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+            position: relative;
+        }
+        
+        .central-hub::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.3;
+        }
+        
+        .hub-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 12px;
+        }
+        
+        .hub-subtitle {
+            color: #bfdbfe;
+            font-weight: 500;
+        }
+        
+        .week-section {
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .week-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+        
+        .week-section:hover {
+            border-color: #3f3f46;
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .week1 { grid-column: 1; grid-row: 2; }
+        .week1::before { background: linear-gradient(90deg, #ef4444, #dc2626); }
+        
+        .week2 { grid-column: 3; grid-row: 2; }
+        .week2::before { background: linear-gradient(90deg, #10b981, #059669); }
+        
+        .week3 { grid-column: 1; grid-row: 3; }
+        .week3::before { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+        
+        .week4 { grid-column: 3; grid-row: 3; }
+        .week4::before { background: linear-gradient(90deg, #8b5cf6, #7c3aed); }
+        
+        .week-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fafafa;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .week-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: #27272a;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .post-card {
+            background: #0f0f0f;
+            border: 1px solid #262626;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .post-card:hover {
+            border-color: #404040;
+            background: #141414;
+        }
+        
+        .post-card:last-child {
+            margin-bottom: 0;
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+        
+        .post-date {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #71717a;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: #262626;
+            padding: 4px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        
+        .post-format {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 12px;
+            background: #1e40af;
+            color: #bfdbfe;
+            white-space: nowrap;
+        }
+        
+        .post-theme {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fafafa;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .post-cta {
+            font-size: 0.875rem;
+            color: #a1a1aa;
+            font-style: italic;
+            border-top: 1px solid #262626;
+            padding-top: 8px;
+            margin-top: 8px;
+        }
+        
+        .stories-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fafafa;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        
+        .story-category {
+            background: #0f0f0f;
+            border: 1px solid #262626;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        
+        .story-category-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #e4e4e7;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .story-icon {
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 2px;
+        }
+        
+        .story-list {
+            list-style: none;
+        }
+        
+        .story-list li {
+            font-size: 0.8rem;
+            color: #a1a1aa;
+            margin-bottom: 6px;
+            padding-left: 12px;
+            position: relative;
+            line-height: 1.4;
+        }
+        
+        .story-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 4px;
+            height: 4px;
+            background: #71717a;
+            border-radius: 50%;
+        }
+        
+        .summary-section {
+            grid-column: 1 / -1;
+            grid-row: 4;
+            background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+            border: 1px solid #3f3f46;
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 20px;
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fafafa;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: #0f0f0f;
+            border-radius: 8px;
+            border: 1px solid #262626;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #3b82f6;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #a1a1aa;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 1200px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                gap: 32px;
+            }
+            
+            .stories-section,
+            .central-hub,
+            .week-section,
+            .summary-section {
+                grid-column: 1;
+                grid-row: auto;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .meta-info {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .week-section,
+            .stories-section,
+            .central-hub {
+                padding: 24px;
+            }
+            
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="main-title">PLANEJAMENTO DE CONTEÚDO</h1>
+            <p class="subtitle">Estratégia Digital • Franquiaê</p>
+            <div class="meta-info">
+                <div class="meta-item">
+                    <div class="meta-icon"></div>
+                    <span>Agosto 2025</span>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon"></div>
+                    <span>3 Posts por Semana</span>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon"></div>
+                    <span>12 Publicações Totais</span>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon"></div>
+                    <span>Stories Diários</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="grid-container">
+            <section class="stories-section">
+                <h2 class="stories-title">Stories Complementares</h2>
+                <div class="stories-grid">
+                    <div class="story-category">
+                        <h3 class="story-category-title">
+                            <div class="story-icon"></div>
+                            Enquetes
+                        </h3>
+                        <ul class="story-list">
+                            <li>"Já pensou em transformar sua marca em franquia?"</li>
+                            <li>"Tem cliente pedindo sua marca em outras cidades?"</li>
+                        </ul>
+                    </div>
+                    <div class="story-category">
+                        <h3 class="story-category-title">
+                            <div class="story-icon"></div>
+                            Perguntas
+                        </h3>
+                        <ul class="story-list">
+                            <li>"Qual seu maior desafio para expandir o negócio?"</li>
+                        </ul>
+                    </div>
+                    <div class="story-category">
+                        <h3 class="story-category-title">
+                            <div class="story-icon"></div>
+                            Engagement
+                        </h3>
+                        <ul class="story-list">
+                            <li>Teasers de conteúdo</li>
+                            <li>Depoimentos e cases</li>
+                            <li>CTAs para WhatsApp</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="central-hub">
+                <h1 class="hub-title">FRANQUIAÊ</h1>
+                <p class="hub-subtitle">Transformando negócios em redes de franquias</p>
+            </div>
+            
+            <section class="week-section week1">
+                <h2 class="week-title">
+                    <span class="week-number">01</span>
+                    Semana 1
+                </h2>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">04/08 • SEG</span>
+                        <span class="post-format">Carrossel</span>
+                    </div>
+                    <h3 class="post-theme">Seu negócio pode virar franquia?</h3>
+                    <p class="post-cta">Marque um empresário que precisa ver isso</p>
+                </article>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">07/08 • QUI</span>
+                        <span class="post-format">Reels</span>
+                    </div>
+                    <h3 class="post-theme">Trend de humor — cliente pedindo expansão</h3>
+                    <p class="post-cta">Compartilhe com um sócio visionário</p>
+                </article>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">10/08 • DOM</span>
+                        <span class="post-format">Imagem/Carrossel</span>
+                    </div>
+                    <h3 class="post-theme">Legado e Visão • Dia dos Pais</h3>
+                    <p class="post-cta">Marque um pai ou mentor que te inspira</p>
+                </article>
+            </section>
+            
+            <section class="week-section week2">
+                <h2 class="week-title">
+                    <span class="week-number">02</span>
+                    Semana 2
+                </h2>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">11/08 • SEG</span>
+                        <span class="post-format">Imagem</span>
+                    </div>
+                    <h3 class="post-theme">Pós-Dia dos Pais — Marca que inspira</h3>
+                    <p class="post-cta">Fale com um consultor no WhatsApp</p>
+                </article>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">13/08 • QUA</span>
+                        <span class="post-format">Carrossel</span>
+                    </div>
+                    <h3 class="post-theme">3 sinais de que sua empresa pode franquear</h3>
+                    <p class="post-cta">Quantos desses você tem? Fale com a gente</p>
+                </article>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">15/08 • SEX</span>
+                        <span class="post-format">Imagem</span>
+                    </div>
+                    <h3 class="post-theme">Mito x Verdade</h3>
+                    <p class="post-cta">Salve e compartilhe</p>
+                </article>
+            </section>
+            
+            <section class="week-section week3">
+                <h2 class="week-title">
+                    <span class="week-number">03</span>
+                    Semana 3
+                </h2>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">18/08 • SEG</span>
+                        <span class="post-format">Reels/Carrossel</span>
+                    </div>
+                    <h3 class="post-theme">"Não tenho capital para franquear"</h3>
+                    <p class="post-cta">Fale com um especialista</p>
+                </article>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">20/08 • QUA</span>
+                        <span class="post-format">Imagem</span>
+                    </div>
+                    <h3 class="post-theme">Checklist: Pronto para franquear?</h3>
+                    <p class="post-cta">Salva e compartilha</p>
+                </article>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">22/08 • SEX</span>
+                        <span class="post-format">Imagem</span>
+                    </div>
+                    <h3 class="post-theme">Engajamento — pergunta direta</h3>
+                    <p class="post-cta">Comente nos comentários 👇</p>
+                </article>
+            </section>
+            
+            <section class="week-section week4">
+                <h2 class="week-title">
+                    <span class="week-number">04</span>
+                    Semana 4
+                </h2>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">25/08 • SEG</span>
+                        <span class="post-format">Carrossel</span>
+                    </div>
+                    <h3 class="post-theme">Storytelling de case genérico</h3>
+                    <p class="post-cta">Quer essa história com seu nome?</p>
+                </article>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">27/08 • QUA</span>
+                        <span class="post-format">Reels FAQ</span>
+                    </div>
+                    <h3 class="post-theme">Quanto custa franquear?</h3>
+                    <p class="post-cta">Manda um "oi" no WhatsApp</p>
+                </article>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-date">29/08 • SEX</span>
+                        <span class="post-format">Imagem</span>
+                    </div>
+                    <h3 class="post-theme">Direto ao CTA</h3>
+                    <p class="post-cta">Clique no link da bio e fale com a Franquiaê</p>
+                </article>
+            </section>
+            
+            <section class="summary-section">
+                <h2 class="summary-title">Resumo Executivo</h2>
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Posts Programados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Semanas de Conteúdo</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Formatos Diferentes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Stories Complementares</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
